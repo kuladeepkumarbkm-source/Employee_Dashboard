@@ -92,11 +92,24 @@ function loadUsers(){
         <td>${u.mobile||''}</td>
         <td>${u.is_approved==1? 'Yes':'No'}</td>
         <td>`;
-      if(currentRole === 'super_admin' || currentRole === 'admin'){
-        rows += `<button class="btn btn-sm btn-info me-1" onclick="editUser(${u.id})">Edit</button>`;
-        rows += `<button class="btn btn-sm btn-danger me-1" onclick="deleteUser(${u.id})">Delete</button>`;
-        if(u.role === 'user' && u.is_approved==0) rows += `<button class="btn btn-sm btn-success" onclick="approveUser(${u.id})">Approve</button>`;
-      }
+
+        if(currentRole === 'super_admin'){
+  rows += `<button class="btn btn-sm btn-info me-1" onclick="editUser(${u.id})">Edit</button>`;
+  rows += `<button class="btn btn-sm btn-danger me-1" onclick="deleteUser(${u.id})">Delete</button>`;
+  if(u.role === 'user' && u.is_approved==0) 
+    rows += `<button class="btn btn-sm btn-success" onclick="approveUser(${u.id})">Approve</button>`;
+} 
+else if(currentRole === 'admin'){
+  rows += `<button class="btn btn-sm btn-danger me-1" onclick="deleteUser(${u.id})">Delete</button>`;
+  if(u.role === 'user' && u.is_approved==0) 
+    rows += `<button class="btn btn-sm btn-success" onclick="approveUser(${u.id})">Approve</button>`;
+}
+
+     // if(currentRole === 'super_admin' || currentRole === 'admin'){
+      //  rows += `<button class="btn btn-sm btn-info me-1" onclick="editUser(${u.id})">Edit</button>`;
+     //   rows += `<button class="btn btn-sm btn-danger me-1" onclick="deleteUser(${u.id})">Delete</button>`;
+     //   if(u.role === 'user' && u.is_approved==0) rows += `<button class="btn btn-sm btn-success" onclick="approveUser(${u.id})">Approve</button>`;
+     // }
       rows += `</td></tr>`;
     });
     rows += `</tbody></table>`;
